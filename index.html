@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#e4e7ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1318" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="KinderSafe — audyt i modernizacja przedszkoli oraz szkół podstawowych według norm PN-EN. Kontakt: Kostiantyn Prochan, Radom.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:title" content="KinderSafe">
+  <meta property="og:description" content="Audyt i modernizacja przedszkoli oraz szkół podstawowych według norm PN-EN.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <title>KinderSafe — audyt bezpieczeństwa placówek</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "KinderSafe",
+    "description": "Audyt i modernizacja przedszkoli oraz szkół podstawowych według norm PN-EN.",
+    "email": "kostyaprochan@gmail.com",
+    "telephone": "+48500579610",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Radom",
+      "addressCountry": "PL"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Radom"
+    },
+    "employee": [
+      {
+        "@type": "Person",
+        "name": "Kostiantyn Prochan",
+        "jobTitle": "Strategia biznesowa",
+        "email": "kostyaprochan@gmail.com",
+        "telephone": "+48500579610"
+      },
+      {
+        "@type": "Person",
+        "name": "Ihor Yefimov",
+        "jobTitle": "Specjalista wykonawczy"
+      },
+      {
+        "@type": "Person",
+        "name": "Zakhar Manchak",
+        "jobTitle": "Zarządzanie i marketing"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-top: #f7f8fa;
+      --bg-mid: #e4e7ec;
+      --bg-bot: #d9dee6;
+      --paper: #f7f5f1;
+      --ink: #161d27;
+      --ink-soft: #243140;
+      --muted: #3d4c5c;
+      --line: #ddd6cb;
+      --navy: #173652;
+      --navy-ink: #f4f1ea;
+      --navy-soft: #d5e0ea;
+      --edge: rgba(22, 29, 39, 0.12);
+      --shadow: 0 18px 50px rgba(20, 28, 38, 0.1);
+      --focus: #173652;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg-top: #1a222c;
+        --bg-mid: #0c1116;
+        --bg-bot: #090d11;
+        --paper: #222b36;
+        --ink: #f3f0e8;
+        --ink-soft: #e4e0d6;
+        --muted: #d0d7de;
+        --line: #3c4856;
+        --navy: #18486e;
+        --navy-ink: #f4f1ea;
+        --navy-soft: #d4e3f0;
+        --edge: rgba(243, 240, 232, 0.14);
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+        --focus: #d5e4f2;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: safe center;
+      padding:
+        max(12px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left));
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--ink);
+      background-color: var(--bg-mid);
+      background-image: radial-gradient(1200px 520px at 50% -8%, var(--bg-top), var(--bg-mid) 52%, var(--bg-bot));
+    }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: 8px;
+      transform: translateY(-160%);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 12px;
+      z-index: 2;
+      border-radius: 6px;
+    }
+
+    .skip:focus { transform: none; }
+
+    .sheet {
+      width: min(100%, 32rem);
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .masthead {
+      background: var(--navy);
+      color: var(--navy-ink);
+      padding: 26px 20px 22px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy-soft);
+    }
+
+    .mark {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+
+    h1 {
+      margin: 10px 0 0;
+      font-size: clamp(2.4rem, 11vw, 3.15rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+      text-wrap: balance;
+    }
+
+    .lede {
+      margin: 12px 0 0;
+      max-width: 36em;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      color: var(--navy-ink);
+      text-wrap: pretty;
+    }
+
+    .where {
+      margin: 16px 0 0;
+      font-size: 0.92rem;
+      letter-spacing: 0.01em;
+      color: var(--navy-soft);
+    }
+
+    .contact { padding: 18px 20px 8px; }
+
+    .contact-label {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    address { font-style: normal; }
+
+    .person {
+      margin: 6px 0 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .role {
+      margin: 2px 0 14px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: left;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn span {
+      min-width: 0;
+      font-weight: 500;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--navy-ink);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .btn-primary:focus-visible { outline-color: var(--navy-soft); }
+
+    @media (hover: hover) {
+      .btn-primary:hover { filter: brightness(1.12); }
+      .btn:not(.btn-primary):hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .hint {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .block { padding: 8px 20px 0; }
+
+    h2 {
+      margin: 22px 0 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    ol, ul { margin: 0; padding: 0; list-style: none; }
+
+    .steps li,
+    .scope li,
+    .team li {
+      display: grid;
+      gap: 2px 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .steps { margin-top: 8px; }
+
+    .steps li {
+      grid-template-columns: 2rem 1fr;
+      align-items: start;
+    }
+
+    .num {
+      padding-top: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .num { color: var(--navy-soft); }
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .steps p,
+    .scope-meta,
+    .team p {
+      margin: 2px 0 0;
+      color: var(--ink-soft);
+    }
+
+    .note {
+      margin: 4px 0 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      text-wrap: pretty;
+    }
+
+    .scope { margin-top: 8px; }
+
+    .scope-name { font-weight: 600; }
+
+    .team { margin-top: 8px; }
+
+    .team li {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .monogram {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .monogram { color: var(--navy-soft); }
+    }
+
+    footer {
+      padding: 22px 20px 22px;
+    }
+
+    .epigraph {
+      margin: 0;
+      padding-left: 12px;
+      border-left: 2px solid var(--navy);
+      color: var(--ink-soft);
+      text-wrap: pretty;
+    }
+
+    .fine {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 370px) {
+      .btn {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+      .btn span { text-align: left; }
+    }
+
+    @media (min-width: 720px) {
+      body { padding: 40px 24px; }
+      .masthead, .contact, .block, footer { padding-left: 28px; padding-right: 28px; }
+      .masthead { padding-top: 32px; }
+    }
+
+    @media (forced-colors: active) {
+      .btn { border: 1px solid ButtonText; }
+      .masthead { background: Canvas; color: CanvasText; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn:active { transform: none; }
+    }
+
+    @media print {
+      body { display: block; background: #fff; padding: 0; }
+      .sheet { box-shadow: none; width: auto; }
+      .btn { border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#kontakt">Przejdź do kontaktu</a>
+  <main class="sheet">
+    <header class="masthead">
+      <p class="eyebrow">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 20V4h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+        </svg>
+        Bezpieczeństwo placówek
+      </p>
+      <h1>KinderSafe</h1>
+      <p class="lede">Jeden partner od bezpieczeństwa dziecka — audyt i modernizacja przedszkoli oraz szkół podstawowych według norm PN-EN.</p>
+      <p class="where">Radom · następnie Warszawa</p>
+    </header>
+
+    <section class="contact" id="kontakt" aria-labelledby="contact-label">
+      <h2 id="contact-label">Kontakt</h2>
+      <address>
+        <p class="person">Kostiantyn Prochan</p>
+        <p class="role">Strategia biznesowa</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="tel:+48500579610">
+            Zadzwoń
+            <span>+48&nbsp;500&nbsp;579&nbsp;610</span>
+          </a>
+          <a class="btn" href="mailto:kostyaprochan@gmail.com">
+            Napisz
+            <span>kostyaprochan@<wbr>gmail.com</span>
+          </a>
+          <a class="btn" id="save-contact" href="./kindersafe.vcf" download="KinderSafe.vcf">
+            Zapisz kontakt
+            <span>vCard</span>
+          </a>
+        </div>
+      </address>
+      <p class="hint">Plik vCard dodaje numer, e-mail i firmę do kontaktów w telefonie.</p>
+    </section>
+
+    <section class="block" aria-labelledby="offer-heading">
+      <h2 id="offer-heading">Co robimy</h2>
+      <ol class="steps">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <h3>Audyt</h3>
+            <p>Dokumenty i teren.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <h3>Raport</h3>
+            <p>Lista zagrożeń i plan ukrycia dzieci.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <h3>Modernizacja</h3>
+            <p>Według norm PN-EN.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">04</span>
+          <div>
+            <h3>Certyfikat</h3>
+            <p>Na 1 rok i cyfrowa teczka. Placówka na liście zaufania.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="note">Pełny audyt obejmuje 7 norm PN-EN.</p>
+    </section>
+
+    <section class="block" aria-labelledby="scope-heading">
+      <h2 id="scope-heading">Zakres</h2>
+      <ul class="scope">
+        <li>
+          <span class="scope-name">Place zabaw</span>
+          <span class="scope-meta">PN-EN 1176 / 1177</span>
+        </li>
+        <li>
+          <span class="scope-name">Wyposażenie</span>
+          <span class="scope-meta">EN 1729, EN 71, EN 16654</span>
+        </li>
+        <li>
+          <span class="scope-name">Ochrona małoletnich</span>
+          <span class="scope-meta">Ustawa Kamilka</span>
+        </li>
+        <li>
+          <span class="scope-name">Plan ukrycia dzieci</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="team-heading">
+      <h2 id="team-heading">Zespół</h2>
+      <ul class="team">
+        <li>
+          <span class="monogram" aria-hidden="true">KP</span>
+          <div>
+            <h3>Kostiantyn Prochan</h3>
+            <p>Strategia biznesowa · kontakt</p>
+          </div>
+        </li>
+        <li>
+          <span class="monogram" aria-hidden="true">IY</span>
+          <div>
+            <h3>Ihor Yefimov</h3>
+            <p>Specjalista wykonawczy</p>
+          </div>
+        </li>
+        <li>
+          <span class="monogram" aria-hidden="true">ZM</span>
+          <div>
+            <h3>Zakhar Manchak</h3>
+            <p>Zarządzanie i marketing</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p class="epigraph">Każde dziecko zasługuje na bezpieczną placówkę.</p>
+      <p class="fine">KinderSafe · Radom · następnie Warszawa</p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var link = document.getElementById("save-contact");
+      if (!link || !window.Blob || !window.URL) return;
+
+      function field(value) {
+        return String(value).replace(/[\r\n]+/g, " ").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,");
+      }
+
+      function build() {
+        var lines = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N;CHARSET=UTF-8:Prochan;Kostiantyn;;;",
+          "FN;CHARSET=UTF-8:Kostiantyn Prochan",
+          "ORG;CHARSET=UTF-8:KinderSafe",
+          "TITLE;CHARSET=UTF-8:Strategia biznesowa",
+          "TEL;TYPE=CELL:+48500579610",
+          "EMAIL;TYPE=INTERNET:kostyaprochan@gmail.com",
+          "ADR;CHARSET=UTF-8;TYPE=WORK:;;Radom;;;Polska",
+          "NOTE;CHARSET=UTF-8:" + field("Audyt i modernizacja przedszkoli oraz szkół podstawowych według norm PN-EN. Radom, następnie Warszawa.")
+        ];
+        var page = String(location.href || "").split("#")[0].replace(/[\r\n]+/g, "");
+        if (/^https?:\/\//i.test(page)) lines.push("URL:" + page);
+        lines.push("END:VCARD");
+        return lines.join("\r\n") + "\r\n";
+      }
+
+      link.addEventListener("click", function (event) {
+        var blob;
+        try {
+          blob = new Blob([build()], { type: "text/vcard;charset=utf-8" });
+        } catch (err) {
+          return;
+        }
+        var url = URL.createObjectURL(blob);
+        var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        event.preventDefault();
+        if (ios) {
+          window.location.href = url;
+          return;
+        }
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "KinderSafe.vcf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      });
+    })();
+  </script>
+</body>
+</html>
